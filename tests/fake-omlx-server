@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""Stands in for an oMLX server in tests: two models, load/unload, and a chat reply that names
+the model. Requires the API key from argv; every request it saw is appended to argv's log file.
+Usage: fake-omlx-server PORT API_KEY BIG_MODEL_BYTES LOGFILE [ALIAS_PREFIX]
+Paths may carry an /api prefix (/api/v1/...), like servers whose API root isn't /v1."""
+import json
+import socketserver
+import sys
+import time
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+port, key, big, logfile = int(sys.argv[1]), sys.argv[2], int(sys.argv[3]), sys.argv[4]
+pre = sys.argv[5] if len(sys.argv) > 5 else ""
+models = {"Big-Model-MLX": {"alias": pre + "big", "size": big, "loaded": False, "last": 0.0},
+          "Small-Model-MLX": {"alias": pre + "small", "size": 1 << 30, "loaded": False, "last": 0.0}}
+
+
+def find(name):
+    return next((k for k, v in models.items() if name in (k, v["alias"])), None)
+
+
+class Handler(BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+
+    def reply(self, code, body):
+        data = json.dumps(body).encode()
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def parse_request(self):
+        ok = super().parse_request()
+        if ok and self.path.startswith("/api/"):
+            self.path = self.path[len("/api"):]
+        return ok
+
+    def authed(self):
+        with open(logfile, "a") as f:
+            f.write("%s %s auth=%s\n" % (self.command, self.path, self.headers.get("Authorization")))
+        if self.headers.get("Authorization") != "Bearer " + key:
+            self.reply(401, {"detail": "bad key"})
+            return False
+        return True
+
+    def do_GET(self):
+        if not self.authed():
+            return
+        if self.path == "/v1/models/status":
+            self.reply(200, {"models": [
+                {"id": k, "model_alias": v["alias"], "loaded": v["loaded"], "is_loading": False,
+                 "estimated_size": v["size"], "model_type": "llm", "last_access": v["last"] or None}
+                for k, v in models.items()]})
+        else:
+            self.reply(200, {"data": [{"id": v["alias"]} for v in models.values()]})
+
+    def do_POST(self):
+        body = self.rfile.read(int(self.headers.get("Content-Length", 0)))
+        if not self.authed():
+            return
+        parts = self.path.split("/")
+        if self.path.startswith("/v1/models/") and parts[-1] in ("load", "unload"):
+            k = find(parts[3])
+            models[k]["loaded"] = parts[-1] == "load"
+            models[k]["last"] = time.time()
+            self.reply(200, {"status": "ok"})
+            return
+        req = json.loads(body)
+        k = find(req["model"])
+        models[k]["loaded"], models[k]["last"] = True, time.time()
+        if req.get("stream"):  # a slow SSE reply: one chunk every 0.3 s for ~3 s
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream")
+            self.send_header("Connection", "close")
+            self.end_headers()
+            for i in range(10):
+                self.wfile.write(b'data: {"choices":[{"delta":{"content":"%d"}}]}\n\n' % i)
+                self.wfile.flush()
+                time.sleep(0.3)
+            if req.get("stream_options", {}).get("include_usage"):
+                self.wfile.write(b'data: {"choices":[],"usage":{"prompt_tokens":5,"completion_tokens":10}}\n\n')
+            self.wfile.write(b"data: [DONE]\n\n")
+            self.close_connection = True
+            return
+        self.reply(200, {"choices": [{"message": {"role": "assistant", "content": "omlx " + k}}],
+                         "usage": {"prompt_tokens": 3, "completion_tokens": 2}})
+
+    def log_message(self, *a):
+        pass
+
+
+class Server(socketserver.ThreadingMixIn, HTTPServer):
+    daemon_threads = True
+
+    def server_bind(self):
+        # skip HTTPServer's host-name lookup, which can take ~35 s on CI runners
+        socketserver.TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
+
+
+Server(("127.0.0.1", port), Handler).serve_forever()

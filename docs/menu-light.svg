@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="540" viewBox="0 0 560 540" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs><filter id="inv"><feColorMatrix type="matrix" values="-1 0 0 0 1  0 -1 0 0 1  0 0 -1 0 1  0 0 0 1 0"/></filter><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-opacity="0.28"/></filter><clipPath id="r"><rect width="560" height="540" rx="12"/></clipPath></defs>
+<g clip-path="url(#r)"><rect width="560" height="540" fill="#ffffff"/>
+<rect width="560" height="30" fill="#ececec"/>
+<rect x="170" y="4" width="30" height="22" rx="5" fill="#8a8a8e" fill-opacity="0.28"/>
+<image x="176" y="6" width="18" height="18" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAkCAYAAADhAJiYAAAAAXNSR0IArs4c6QAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAJKADAAQAAAABAAAAJAAAAAAJxsHGAAAEO0lEQVRYCcWXWahWVRSAHTIzG9AGzSyvlaVBGeRDg1EvZRIUliBBpY0PYYqB0QRF0FNFQUJSFChZSg9CAw2gYBkiFWlRaUTdpCi1MtPKorLv+zkrlofzn/9c7p93wXf32mutvfb+93ju0EHNZQih+xuEH1rEDabMNGjaPKSH0DfhzAZNZhPzEXyYWI8+BroiI8iyFpydLTAR6mQkzg1gfPANuvauyBKyRGLLTTCuQ+az8O+GaPd2h/hGbtf/zpQ0klu+B52WYFFquxy9kQytiToM33mwFb4Ap/1H2ANjYSq8A/vgHyjL+xgugFNgNayDjnJITYQdPVLhd+aOhFFwBtjZH+BgfyrKbymXwnxwYL3wv8hRZD25lHke9byc6p/CMFBuhwtbWpf/eL84Gx/D0aXct1D/G2JgTyT/MegXp3pXVC/FpyE6fK4i64Lkn5X8p6NvgROTLdSzUW6NSl9K91IMJso7KhLch+13yMt6UdF2FaX7L4un2P13STbW6SZ4GGIQf6L/DJ44L7/xUJZrMAxPxuvRo/3cZFd9q/D1Uk6A1ojdG54a94UnxzU/Dk4CL0EDdxZ4ihzQXnAm3DdSJw/gfLAIMM90+Bz8MZ+AB0XxWmgt9UyU7fAreJ/sL3iNsrx5MfVZltEiclo+VWS4rmTXt1jfZHApcqM3qB8O3ZCNJDH3uzAXXAFlJUSfxlwGrXvRJfPeCKcNR4MDOh+mgafBl94TU3e74z5ARlB7HGZCbmd+l347LALjDpDnqTmgzTCu8Hjl/wYu41/gXnkRWr+CsomUT1W0uRTFPieGoVx6/LbBqckxEr0XYuZ2oDvI/soMElzVKckUAs6pCFqPLQZ0Y4W/L6YJBD8Dns6qvhrlWk6UA1oN7aa/UyK/GhbCd2AuH9u8n6g2l4cIdfP1NG/yX+QQtCvhA4hZtjRnW7FRnXyG8x7oTUFO95xUb6ea2007NgV4QF5P9T6rHns3d8ixKF4RXg1Nl9A298L38BW4hGVptIRe7RvBhMpweBWc9j3grw8xodd+toUvSp8ij3uI+bwMl4GHqqOsIMLOJ4MdPlvUtcltkMXBut9WgnvnCKiS0zDeDZvAPL5v8Z6hVstszPGuzUAfBm7GXRAD8q3L4qdH+Cx9QB8Fl/14uBY8rb9AjvOH1Iqb8GuIRvm7x6l9ARysj3H+6LqCerSJchs298808GbeDeGL8n5sbcWZWAURbPlkRfTl2Jzym5LPpTDeTl8Cly0fCKqDToCbYQ3sA+PdR23FB3UJ5KVpd0zdI86KA1HcpHYWdW11MhWnszOmLih8k1Aegx/A5bOzKvEhdq+4ScuzURXfb1sPGewsvmGqEr6M0an3S+HqqoCDbbuBDh1Q4ADPPdiDyP25bHnPOTBP4V3g8zEg8gq9xgx9ie5R99YeDAMinq6tsABGD8gISp16XfivVL/lX4tJFjctc8m5AAAAAElFTkSuQmCC"/>
+<text x="20" y="20" font-size="13" font-weight="600" fill="#1d1d1f">Finder</text>
+<text x="80" y="20" font-size="13" fill="#1d1d1f">File</text>
+<text x="435" y="20" font-size="13" fill="#1d1d1f">Fri 18 Dec  21:14</text>
+<rect x="170" y="36" width="370" height="481" rx="9" fill="#f6f6f6" stroke="#d0d0d0" filter="url(#sh)"/>
+<text x="184" y="63" font-size="13" fill="#8a8a8e" xml:space="preserve">1 model loaded · 61 GB free of 128</text>
+<text x="184" y="87" font-size="13" fill="#1d1d1f" xml:space="preserve">Current: Qwen3 30B A3B</text>
+<text x="518" y="87" font-size="12" fill="#1d1d1f">›</text>
+<line x1="182" x2="528" y1="99.5" y2="99.5" stroke="#dcdcdc"/>
+<text x="184" y="122" font-size="11" font-weight="600" fill="#8a8a8e">oMLX</text>
+<text x="184" y="146" font-size="13" fill="#30d158">●</text>
+<text x="204" y="146" font-size="13" fill="#1d1d1f" xml:space="preserve">Qwen3 30B A3B<tspan fill="#8a8a8e">   17 GB</tspan><tspan fill="#ffd60a">  ★</tspan></text>
+<text x="518" y="146" font-size="12" fill="#1d1d1f">›</text>
+<text x="184" y="170" font-size="13" fill="#8a8a8e" xml:space="preserve">      Unloads in 12 min if idle · Last: 84 tok/s · 15 s</text>
+<text x="184" y="194" font-size="13" fill="#8a8a8e">○</text>
+<text x="204" y="194" font-size="13" fill="#1d1d1f" xml:space="preserve">Gemma 3 27B<tspan fill="#8a8a8e">   16 GB</tspan></text>
+<text x="518" y="194" font-size="12" fill="#1d1d1f">›</text>
+<line x1="182" x2="528" y1="206.5" y2="206.5" stroke="#dcdcdc"/>
+<text x="184" y="229" font-size="11" font-weight="600" fill="#8a8a8e">ds4</text>
+<text x="184" y="253" font-size="13" fill="#8a8a8e">○</text>
+<text x="204" y="253" font-size="13" fill="#1d1d1f" xml:space="preserve">deepseek-v4-flash<tspan fill="#8a8a8e">   86 GB</tspan></text>
+<text x="518" y="253" font-size="12" fill="#1d1d1f">›</text>
+<line x1="182" x2="528" y1="265.5" y2="265.5" stroke="#dcdcdc"/>
+<text x="184" y="288" font-size="11" font-weight="600" fill="#8a8a8e">LM Studio</text>
+<text x="184" y="312" font-size="13" fill="#8a8a8e">◇</text>
+<text x="204" y="312" font-size="13" fill="#1d1d1f" xml:space="preserve">llama-3.3-8b-instruct<tspan fill="#8a8a8e"></tspan></text>
+<text x="518" y="312" font-size="12" fill="#1d1d1f">›</text>
+<line x1="182" x2="528" y1="324.5" y2="324.5" stroke="#dcdcdc"/>
+<text x="184" y="347" font-size="13" fill="#1d1d1f" xml:space="preserve">Recent Requests</text>
+<text x="518" y="347" font-size="12" fill="#1d1d1f">›</text>
+<text x="184" y="371" font-size="13" fill="#1d1d1f" xml:space="preserve">Copy Endpoint  http://127.0.0.1:8030/v1</text>
+<text x="184" y="395" font-size="13" fill="#1d1d1f" xml:space="preserve">Unload After</text>
+<text x="518" y="395" font-size="12" fill="#1d1d1f">›</text>
+<text x="184" y="419" font-size="13" fill="#1d1d1f" xml:space="preserve">Back-ends</text>
+<text x="518" y="419" font-size="12" fill="#1d1d1f">›</text>
+<text x="184" y="443" font-size="13" fill="#1d1d1f" xml:space="preserve">Open Log</text>
+<text x="184" y="467" font-size="13" fill="#1d1d1f" xml:space="preserve">Open Settings File</text>
+<line x1="182" x2="528" y1="479.5" y2="479.5" stroke="#dcdcdc"/>
+<text x="184" y="502" font-size="13" fill="#1d1d1f" xml:space="preserve">Quit Shuriken</text>
+</g></svg>

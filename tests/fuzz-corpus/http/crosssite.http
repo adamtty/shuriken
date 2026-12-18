@@ -1,0 +1,7 @@
+POST /v1/chat/completions HTTP/1.1
+Host: localhost:8030
+Origin: https://example.com
+Sec-Fetch-Site: cross-site
+Content-Length: 2
+
+{}

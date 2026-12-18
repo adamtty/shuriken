@@ -1,0 +1,8 @@
+POST /v1/messages HTTP/1.1
+Host: 127.0.0.1
+Origin: moz-extension://allowed-id
+Sec-Fetch-Site: cross-site
+x-api-key: s3cret
+Content-Length: 27
+
+{"model": "deepseek-chat"}
