@@ -1,6 +1,9 @@
 <div align="center">
 
-<img src="assets/logo-source.png" alt="Shuriken logo: a white pinwheel of triangles" width="112">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.png">
+  <img alt="Shuriken logo: a pinwheel of triangles" src="docs/logo-light.png" width="96">
+</picture>
 
 # Shuriken
 
