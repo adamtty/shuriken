@@ -68,6 +68,7 @@ DISK_ONLY = {"qwen3.8-flash-next": int(95.37 * (1 << 30))}
 # head with one could smuggle a second request or header past the gate to a back-end
 BAD_HEAD = re.compile(rb"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]|\r(?!\n)|(?<!\r)\n")
 LOOPBACK = re.compile(r"^(127\.0\.0\.1|localhost|\[::1\])(:\d+)?$", re.I)
+GIB = 1 << 30  # sizes are shown in binary GB, as Activity Monitor and Apple's specs count RAM
 MAX_CONTROL_BODY = 64 << 10
 MAX_BODY = 512 << 20
 # headers shuriken sets itself when forwarding to oMLX
@@ -785,7 +786,7 @@ class Hub:
                 return ""
             await asyncio.sleep(1)
         return ("not enough free RAM to load %s (%.0f GB needed, %.0f GB free). Use Load in the menu to force it."
-                % (name, need / 1e9, available_bytes() / 1e9))
+                % (name, need / GIB, available_bytes() / GIB))
 
     async def watchdog(self):
         while True:

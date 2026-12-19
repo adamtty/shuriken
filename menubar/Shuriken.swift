@@ -18,7 +18,8 @@ func stateDirIsSafe() -> Bool {
     return true
 }
 
-func gb(_ v: Any?) -> Double { (v as? Double ?? Double(v as? Int ?? 0)) / 1e9 }
+// binary GB (GiB), as Activity Monitor and Apple's specs count RAM: a 128 GB Mac reads 128, not 137
+func gb(_ v: Any?) -> Double { (v as? Double ?? Double(v as? Int ?? 0)) / 1_073_741_824 }
 
 final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
     let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
